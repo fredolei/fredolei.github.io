@@ -10,4 +10,7 @@ children:
   - title: divider
   - title: travel
     permalink: /travel/
+  - title: divider
+  - title: sabermetrics
+    permalink: /sabr/
 ---

@@ -9,6 +9,57 @@ layout: default
 
 {% if page.tab and page.tab_file %}
   <div class="container-fluid mt-5">
+    {% comment %}
+      Sibling navigation: every transcription page sharing this song's album
+      URL prefix, ordered by filename. Untranscribed tracks have no page and
+      are simply skipped.
+    {% endcomment %}
+    {% assign url_parts = page.url | split: '/' %}
+    {% assign last_index = url_parts.size | minus: 1 %}
+    {% assign album_prefix = '' %}
+    {% for part in url_parts limit: last_index %}
+      {% if part != '' %}{% assign album_prefix = album_prefix | append: '/' | append: part %}{% endif %}
+    {% endfor %}
+    {% assign album_prefix = album_prefix | append: '/' %}
+
+    {% assign siblings = site.projects | where_exp: "p", "p.tab == true" | sort: "url" %}
+    {% assign prev_page = nil %}
+    {% assign next_page = nil %}
+    {% assign seen_current = false %}
+    {% for sibling in siblings %}
+      {% if sibling.url contains album_prefix %}
+        {% if seen_current and next_page == nil %}
+          {% assign next_page = sibling %}
+        {% endif %}
+        {% if sibling.url == page.url %}
+          {% assign seen_current = true %}
+        {% endif %}
+        {% unless seen_current %}
+          {% assign prev_page = sibling %}
+        {% endunless %}
+      {% endif %}
+    {% endfor %}
+
+    <nav class="tab-song-nav d-flex justify-content-between align-items-center mb-4">
+      <span>
+        {% if prev_page %}
+          <a href="{{ prev_page.url | relative_url }}" rel="prev">
+            <i class="fas fa-chevron-left"></i> {{ prev_page.title }}
+          </a>
+        {% endif %}
+      </span>
+      <span>
+        <a href="{{ album_prefix | relative_url }}">Back to release</a>
+      </span>
+      <span>
+        {% if next_page %}
+          <a href="{{ next_page.url | relative_url }}" rel="next">
+            {{ next_page.title }} <i class="fas fa-chevron-right"></i>
+          </a>
+        {% endif %}
+      </span>
+    </nav>
+
     <div class="mb-3">
       <a
         class="btn btn-sm tab-download-btn"
@@ -21,12 +72,13 @@ layout: default
     <div
       id="alphaTabWrapper"
       data-tab-file="{{ page.tab_file | prepend: '/assets/tabs/' | relative_url }}"
-      data-soundfont="{{ '/assets/soundfonts/font.sf2' | relative_url }}"
+      data-soundfont="{{ '/assets/soundfonts/tabs.sf2' | relative_url }}"
     >
       {% include tab.liquid %}
     </div>
     {% if page.uploaded %}<p>Originally Uploaded to UltimateGuitar {{ page.uploaded | date: "%m/%d/%Y" }}</p>{% endif %}
     {% if page.updated %}<p>Last Updated {{ page.updated | date: "%m/%d/%Y" }}</p>{% endif %}
+
   </div>
 {% endif %}
 

@@ -50,17 +50,28 @@
   flex: 0 0 40px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  /* Align the icon with the 70px icon column used by the transpose row and every
+     track (4px transparent border + 66px icon). Centring on width:100% instead
+     made the icon drift as the sidebar expanded. */
+  justify-content: flex-start;
   width: 100%;
   padding: 0;
   font-size: 18px;
   color: var(--global-text-color);
   opacity: 0.7;
   border: none;
+  /* MUST come after `border: none` - the shorthand resets it and silently
+     undid this alignment. */
+  border-left: 4px solid transparent;
   border-bottom: 1px solid var(--global-divider-color);
   background: var(--global-card-bg-color);
   cursor: pointer;
   transition: opacity 0.2s;
+}
+
+.at-sidebar-toggle i {
+  flex: 0 0 66px;
+  text-align: center;
 }
 
 .at-sidebar-toggle:hover {
@@ -206,6 +217,10 @@
   align-items: center;
   width: 380px; /* Matches .at-track so it lines up in the collapsed/expanded sidebar */
   box-sizing: border-box;
+  /* .at-track carries a 4px transparent left border, so its 66px icon column
+     ends at exactly 70px - the collapsed sidebar width. Without the same border
+     this row's icon column ended at 66px and the label bled into view. */
+  border-left: 4px solid transparent;
   padding: 8px 15px 8px 0;
   border-bottom: 1px solid var(--global-divider-color);
   background: var(--global-card-bg-color);
@@ -451,4 +466,48 @@
   color: var(--global-hover-text-color);
   background-color: var(--global-hover-color);
   border-color: var(--global-hover-color);
+}
+
+/* Volume-automation indicators.
+   Mirrors how Guitar Pro flags a track as having automation, without drawing a
+   full automation lane: a small waveform badge on any track whose volume moves,
+   and one in the transport for master-volume moves. */
+.at-track-automation {
+    display: inline-flex;
+    align-items: center;
+    /* Breathing room from the track name on the left and the M/S buttons on
+       the right, which otherwise crowd the badge. */
+    margin-left: 0.5em;
+    margin-right: 0.75em;
+    font-size: 0.75em;
+    opacity: 0.75;
+    color: var(--global-theme-color);
+}
+
+.at-track-automation[hidden] {
+    display: none;
+}
+
+.at-master-automation {
+  display: inline-flex;
+  align-items: center;
+  /* Keep clear of the transpose stepper's "-" button on the right. */
+  margin-left: 0.5em;
+  margin-right: 0.75em;
+  font-size: 0.8em;
+  color: var(--global-theme-color);
+  opacity: 0.85;
+}
+
+.at-master-automation[hidden] {
+  display: none;
+}
+
+/* Live master-automation level. Blank at 100% so the badge stays quiet, and
+   only shows a number while the curve is actually moving. */
+.at-master-automation-value {
+  margin-left: 0.35em;
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
 }

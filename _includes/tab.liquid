@@ -26,6 +26,10 @@
                             <i class="fas fa-sliders"></i>
                         </div>
                         <div class="at-transpose-label">Transpose</div>
+                        <span class="at-master-automation" title="This song has master volume automation from the .gp file" hidden>
+                            <i class="fas fa-wave-square"></i>
+                            <span class="at-master-automation-value"></span>
+                        </span>
                         <div class="at-transpose-stepper">
                             <button class="btn-sm at-transpose-down">-</button>
                             <span class="at-transpose-value">0</span>
@@ -46,7 +50,7 @@
 
         <div class="at-controls">
             <div class="at-controls-left">
-                <a class="btn at-player-stop disabled">
+                <a class="btn at-player-stop disabled" title="Stop and return to the beginning">
                     <i class="fas fa-step-backward"></i>
                 </a>
                 <a class="btn at-player-play-pause" title="Load audio & play">
@@ -61,9 +65,9 @@
             </div>
             
             <div class="at-controls-right">
-                <div class="at-speed">
+                <div class="at-speed" title="Playback speed">
                     <i class="fas fa-tachometer-alt"></i>
-                    <select class="at-speed-select">
+                    <select class="at-speed-select" title="Playback speed">
                         <option value="0.50">50%</option>
                         <option value="0.75">75%</option>
                         <option value="0.90">90%</option>
@@ -74,10 +78,10 @@
                     </select>
                 </div>
 
-                <a class="btn toggle at-count-in">
+                <a class="btn toggle at-count-in" title="Count-in: one bar of clicks before playback starts">
                     <i class="fas fa-hourglass-half"></i>
                 </a>
-                <a class="btn at-metronome">
+                <a class="btn at-metronome" title="Metronome">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true">
                         <path d="M187.14,114.84l26.78-29.46a8,8,0,0,0-11.84-10.76l-20.55,22.6-17.2-54.07A15.94,15.94,0,0,0,149.08,32H106.91A15.94,15.94,0,0,0,91.66,43.15l-50.91,160A16,16,0,0,0,56,224H200a16,16,0,0,0,15.25-20.85ZM71.27,160,106.91,48h42.17l20,62.9L124.46,160Zm74.81,0,28.62-31.48,10,31.48Z"></path>
                     </svg>
@@ -86,13 +90,16 @@
                 <a class="btn at-loop" title="Loop (drag notes on the sheet to select a range)">
                     <i class="fas fa-retweet"></i>
                 </a>
-                <a class="btn at-print">
+                <a class="btn at-print" title="Print the sheet music">
                     <i class="fas fa-print"></i>
                 </a>
-                
-                <div class="at-zoom">
+                <a class="btn at-copy-link" title="Copy a link to the current bar">
+                    <i class="fas fa-link"></i>
+                </a>
+
+                <div class="at-zoom" title="Zoom">
                     <i class="fas fa-search"></i>
-                    <select>
+                    <select title="Zoom">
                         <option value="25">25%</option>
                         <option value="50">50%</option>
                         <option value="75">75%</option>
@@ -105,8 +112,8 @@
                     </select>
                 </div>
                 
-                <div class="at-layout">
-                    <select>
+                <div class="at-layout" title="Layout: scrolling page or one horizontal line">
+                    <select title="Layout: scrolling page or one horizontal line">
                         <option value="horizontal">Horizontal</option>
                         <option value="page" selected>Page</option>
                     </select>
@@ -123,6 +130,10 @@
         </div>
         
         <div class="at-track-name" title="Track Name"></div>
+
+        <span class="at-track-automation" title="This track has volume automation from the .gp file" hidden>
+            <i class="fas fa-wave-square"></i>
+        </span>
         
         <div class="at-track-controls">
             <button class="btn-sm at-track-mute" title="Mute">M</button>

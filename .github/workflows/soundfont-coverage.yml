@@ -1,0 +1,44 @@
+name: Soundfont coverage
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - "assets/tabs/**"
+      - "bin/*.py"
+      - ".github/workflows/soundfont-coverage.yml"
+  pull_request:
+    paths:
+      - "assets/tabs/**"
+      - "bin/*.py"
+      - ".github/workflows/soundfont-coverage.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dev dependencies
+        run: pip install -r bin/requirements-dev.txt
+      - name: Unit tests
+        run: python -m pytest tests/ -v
+      - name: Check soundfont coverage
+        run: python bin/check-soundfont-coverage.py
+      - name: Verify shipped soundfont
+        run: python bin/verify-soundfont.py
+      - name: Check automations.json is up to date
+        run: |
+          python bin/extract-automations.py -o /tmp/automations.json --quiet
+          diff -q /tmp/automations.json assets/tabs/automations.json \
+            || { echo "assets/tabs/automations.json is stale - re-run bin/extract-automations.py"; exit 1; }

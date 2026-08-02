@@ -11,3 +11,12 @@ assets/libs/
 node_modules/
 vendor
 .idea
+.claude/
+.superpowers/
+__pycache__/
+*.pyc
+CLAUDE.md
+docs/superpowers/
+
+# Temporary soundfont A/B comparison set - not for commit
+assets/soundfonts/compare/
