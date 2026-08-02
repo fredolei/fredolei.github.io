@@ -25,6 +25,8 @@ layout: default
     >
       {% include tab.liquid %}
     </div>
+    {% if page.uploaded %}<p>Originally Uploaded to UltimateGuitar {{ page.uploaded | date: "%m/%d/%Y" }}</p>{% endif %}
+    {% if page.updated %}<p>Last Updated {{ page.updated | date: "%m/%d/%Y" }}</p>{% endif %}
   </div>
 {% endif %}
 
